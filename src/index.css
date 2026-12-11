@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-outer: #E9DFD0;
+  --color-surface: #FFFFFF;
+  --color-surface-light: #F6F3EE;
+  --color-surface-stone: #EFEAE2;
+  --color-gold: #B58A36;
+  --brand-gold: #A67C2E;
+  --color-gold-muted: rgba(181, 138, 54, 0.28);
+  --color-text: #21180F;
+  --color-text-secondary: #77716A;
+  --color-hairline: rgba(33, 24, 15, 0.1);
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hero-display: 'Barlow Semi Condensed', 'Montserrat', 'Manrope', sans-serif;
+  --font-hero-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg-outer);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg-outer);
+    color: var(--color-text);
+    overflow-x: clip;
+    width: 100%;
+  }
+
+  ::selection {
+    background-color: rgba(181, 138, 54, 0.22);
+    color: var(--color-text);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+/* ==========================================================================
+   Editorial Main Container
+   Desktop: Warm beige outer frame (#E9DFD0) around centered white canvas (#FFFFFF)
+   Mobile: Full-width clean white layout
+   ========================================================================== */
+.page-shell {
+  min-height: 100svh;
+  background-color: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    background-color: var(--color-bg-outer);
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-shell {
+    padding: 28px 36px;
+  }
+}
+
+.editorial-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  background-color: var(--color-surface);
+  overflow-x: clip;
+}
+
+/* Faint 4% fixed brand watermark behind all sections */
+.site-watermark-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.site-watermark-img {
+  width: min(64vw, 540px);
+  height: auto;
+  opacity: 0.115;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Keep ivory/white section surfaces lightly translucent so the subtle watermark stays visible behind every section */
+.editorial-canvas #about {
+  background-color: rgba(246, 243, 238, 0.52);
+}
+
+.editorial-canvas footer {
+  background-color: rgba(255, 255, 255, 0.56);
+}
+
+/* ==========================================================================
+   Oversized Editorial Brand Typography
+   ========================================================================== */
+.hero-display-wordmark {
+  font-family: var(--font-hero-display);
+  font-weight: 800;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+  user-select: none;
+}
+
+.hero-sub-wordmark {
+  font-family: var(--font-hero-serif);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+  user-select: none;
+}
+
+.transition-limbdiwala-wordmark {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+  user-select: none;
+}
+
+/* ==========================================================================
+   Subtle Typography Hover Scale (Pointer Devices Only, No Layout Shift)
+   ========================================================================== */
+.wordmark-hover-inner {
+  display: inline-block;
+  transform-origin: center center;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wordmark-hover-inner {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wordmark-hover-trigger:hover .wordmark-hover-inner {
+    transform: scale(1.018);
+  }
+}
+
+/* ==========================================================================
+   Hero Transparent Necklace Natural Shadow
+   ========================================================================== */
+.hero-necklace-cutout {
+  filter: drop-shadow(0 20px 28px rgba(33, 24, 15, 0.14))
+    drop-shadow(0 6px 12px rgba(33, 24, 15, 0.08));
+}
+
+/* ==========================================================================
+   Subtle Image Zoom & Editorial Hover
+   ========================================================================== */
+.jewellery-card-img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .jewellery-card:hover .jewellery-card-img {
+    transform: scale(1.035);
+  }
+}
+
+/* ==========================================================================
+   Native Modal Dialog — Lightbox (Modern Web Guidance compliant)
+   ========================================================================== */
+.lightbox-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: min(94vw, 1140px);
+  max-width: min(94vw, 1140px);
+  max-height: 92svh;
+  background: transparent;
+  color: var(--color-text);
+  overflow: visible;
+}
+
+.lightbox-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.lightbox-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(24, 18, 12, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox-dialog {
+    opacity: 0;
+    transform: scale(0.985);
+    transition:
+      opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  .lightbox-dialog[open] {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @starting-style {
+    .lightbox-dialog[open] {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+  }
+
+  .lightbox-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.25s ease-out,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  .lightbox-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .lightbox-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   Native Modal Dialog — Mobile Navigation Drawer (Modern Web Guidance)
+   Swipe-to-dismiss horizontal scroll-snap drawer
+   ========================================================================== */
+.nav-drawer {
+  --drawer-width: min(21rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.nav-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+.nav-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: #21180F;
+  opacity: calc(var(--drawer-backdrop) * 0.48);
+}
+
+.nav-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100% var(--drawer-width);
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.nav-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.nav-drawer-spacer {
+  scroll-snap-align: start;
+  scroll-initial-target: nearest;
+}
+
+.nav-drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow-y: auto;
+  scroll-snap-align: end;
+  scrollbar-width: none;
+  border-left: 1px solid var(--color-hairline);
+}
+
+@supports (animation-timeline: scroll()) {
+  .nav-drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .nav-drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 0;
+    }
+    100% {
+      --drawer-backdrop: 1;
+    }
+  }
+}
+
+/* ==========================================================================
+   Section Scroll Reveal Baseline (Static-safe default)
+   ========================================================================== */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready .reveal-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-ready .reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
